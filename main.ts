@@ -30,6 +30,10 @@ if (!/^[^.!?]+\.$/.test(joke)) {
   console.error("joke must be exactly one sentence ending in a period");
   process.exit(1);
 }
+if (joke.trim() !== joke || joke.includes("  ")) {
+  console.error("joke must not carry stray whitespace");
+  process.exit(1);
+}
 
 const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
